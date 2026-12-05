@@ -86,7 +86,8 @@ export default function Spreadsheet({
 		saving = useRef(false);
 	const query = useRef("");
 	const grid = useRef<HTMLDivElement>(null),
-		table = useRef<HTMLTableElement>(null);
+		table = useRef<HTMLTableElement>(null),
+		origin = useRef<HTMLSpanElement>(null);
 	const zoom = useRef(recovered?.zoom || 1);
 	const history = useHistory<SpreadsheetEdits>(
 		{
@@ -216,7 +217,8 @@ export default function Spreadsheet({
 		if (!sheet || !grid.current) return;
 		return installPinchZoom({
 			viewport: grid.current,
-			surface: () => table.current,
+			// WebKit reports a zoomed element's rect divided by its own zoom.
+			surface: () => origin.current,
 			getScale: () => zoom.current,
 			setScale: setZoom,
 			min: 0.5,
@@ -713,6 +715,7 @@ export default function Spreadsheet({
 					).catch(host.dialogs.error);
 				}}
 			>
+				<span ref={origin} className="sheet-origin" aria-hidden="true" />
 				<table
 					ref={table}
 					style={

@@ -25,6 +25,7 @@ import {
 	type PdfZoomAnchor,
 	type PdfZoomPoint,
 } from "./lib/pdfZoom";
+import usePdfTouchGesture, { type PdfTouchPoint } from "./usePdfTouchGesture";
 
 export interface PdfViewerHandle {
 	zoomBy(amount: number): void;
@@ -206,31 +207,15 @@ export default function usePdfZoomController<T extends HTMLElement>(
 		};
 		onZoom(finalZoom);
 	}, [flushPinchFrame, onPinchZoom, onZoom, pagesRef]);
-	const updatePointer = useCallback(
-		(event: ReactPointerEvent, action: "cancel" | "down" | "move" | "up") => {
-			if (event.pointerType !== "touch") return;
+	const updateGesture = useCallback(
+		(points: PdfTouchPoint[]) => {
 			if (!containerRef.current || !pdfElementBounds(containerRef.current))
 				return;
-			if (action === "up" || action === "cancel")
-				pointerPositions.current.delete(event.pointerId);
-			else if (
-				action === "down" ||
-				pointerPositions.current.has(event.pointerId)
-			)
-				pointerPositions.current.set(event.pointerId, {
-					x: event.clientX,
-					y: event.clientY,
-				});
-			const points = [...pointerPositions.current.values()];
 			if (points.length >= 2 && !navigationGestureRef.current.active) {
 				const nextGesture = {
 					active: true,
 					sessionId: navigationGestureRef.current.sessionId + 1,
 				};
-				captureNavigationPointers(
-					event.currentTarget,
-					pointerPositions.current.keys(),
-				);
 				navigationGestureRef.current = nextGesture;
 				setNavigationGesture(nextGesture);
 			} else if (points.length === 0 && navigationGestureRef.current.active) {
@@ -253,6 +238,7 @@ export default function usePdfZoomController<T extends HTMLElement>(
 				clientX: (points[0].x + points[1].x) / 2,
 				clientY: (points[0].y + points[1].y) / 2,
 			};
+			if (distance === 0) return;
 			if (!pinchStart.current) {
 				const container = containerRef.current;
 				const surface = surfaceRef.current;
@@ -285,7 +271,6 @@ export default function usePdfZoomController<T extends HTMLElement>(
 					};
 				}
 			} else {
-				event.preventDefault();
 				const rawZoom = Math.max(
 					50,
 					Math.min(
@@ -323,6 +308,63 @@ export default function usePdfZoomController<T extends HTMLElement>(
 			snapTo100,
 			surfaceRef,
 		],
+	);
+	// iOS WebKit only lets touch events (not pointer events) stop native panning
+	// during a two-finger gesture, so touch events drive pinch where available.
+	// Touch events drive the gesture, but the pinch fingers' pointers are still
+	// captured so child handlers (highlights, resizes) see them cancelled.
+	const touchPointers = useRef(new Set<number>());
+	const captureTouchPointers = useCallback(() => {
+		const container = containerRef.current;
+		if (!container || !navigationGestureRef.current.active) return;
+		for (const id of touchPointers.current)
+			if (!container.hasPointerCapture?.(id))
+				try {
+					container.setPointerCapture?.(id);
+				} catch {
+					/* The pointer already ended. */
+				}
+	}, [containerRef]);
+	const updateTouches = useCallback(
+		(points: PdfTouchPoint[]) => {
+			pointerPositions.current.clear();
+			updateGesture(points);
+			captureTouchPointers();
+		},
+		[captureTouchPointers, updateGesture],
+	);
+	const touchActive = usePdfTouchGesture(containerRef, updateTouches);
+	const updatePointer = useCallback(
+		(event: ReactPointerEvent, action: "cancel" | "down" | "move" | "up") => {
+			if (event.pointerType !== "touch") return;
+			if (action === "up" || action === "cancel")
+				touchPointers.current.delete(event.pointerId);
+			else if (action === "down") touchPointers.current.add(event.pointerId);
+			if (touchActive.current) {
+				if (action === "down") captureTouchPointers();
+				return;
+			}
+			if (action === "up" || action === "cancel")
+				pointerPositions.current.delete(event.pointerId);
+			else if (
+				action === "down" ||
+				pointerPositions.current.has(event.pointerId)
+			)
+				pointerPositions.current.set(event.pointerId, {
+					x: event.clientX,
+					y: event.clientY,
+				});
+			if (pointerPositions.current.size === 2) {
+				if (!navigationGestureRef.current.active)
+					captureNavigationPointers(
+						event.currentTarget,
+						pointerPositions.current.keys(),
+					);
+				event.preventDefault();
+			}
+			updateGesture([...pointerPositions.current.values()]);
+		},
+		[captureTouchPointers, touchActive, updateGesture],
 	);
 	const getNavigationGesture = useCallback(
 		() => navigationGestureRef.current,
@@ -402,10 +444,14 @@ export default function usePdfZoomController<T extends HTMLElement>(
 			clearPdfLiveZoomPreview(livePreview.current);
 			livePreview.current = undefined;
 			applyPdfViewportOffset(pages, viewportOffset.current);
-			for (const id of pointerPositions.current.keys())
+			for (const id of [
+				...pointerPositions.current.keys(),
+				...touchPointers.current,
+			])
 				if (container.hasPointerCapture?.(id))
 					container.releasePointerCapture(id);
 			pointerPositions.current.clear();
+			touchPointers.current.clear();
 			if (navigationGestureRef.current.active) {
 				navigationGestureRef.current = {
 					...navigationGestureRef.current,

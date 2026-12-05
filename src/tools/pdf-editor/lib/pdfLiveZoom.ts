@@ -170,8 +170,21 @@ export function restorePdfViewportAnchor(
 			offset.y -
 			(pointY - anchor.clientY - (container.scrollTop - previousScrollTop)),
 	});
-	applyPdfViewportOffset(pages, nextOffset);
-	return nextOffset;
+	return settlePdfViewportOffset(container, pages, nextOffset);
+}
+
+/** The offset keeps the pinch point under the fingers while they are down.
+ * At rest it becomes scroll: native one-finger panning cannot move an offset,
+ * so a page left off-centre (e.g. after zooming out) would stay stuck there. */
+function settlePdfViewportOffset(
+	container: HTMLElement,
+	pages: HTMLElement,
+	offset: PdfViewportOffset,
+): PdfViewportOffset {
+	applyPdfViewportOffset(pages, { x: 0, y: 0 });
+	container.scrollLeft -= offset.x;
+	container.scrollTop -= offset.y;
+	return { x: 0, y: 0 };
 }
 
 export function constrainPdfViewportOffset(
@@ -184,8 +197,7 @@ export function constrainPdfViewportOffset(
 	const anchor = findNearestPage(container);
 	if (!anchor) return offset;
 	const nextOffset = clampPdfViewportOffset(container, anchor, offset);
-	applyPdfViewportOffset(pages, nextOffset);
-	return nextOffset;
+	return settlePdfViewportOffset(container, pages, nextOffset);
 }
 
 export function applyPdfViewportOffset(

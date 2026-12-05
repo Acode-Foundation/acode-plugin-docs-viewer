@@ -617,16 +617,39 @@ export async function initialize(
 			if (disposed) return;
 			for (const record of records.sort((a, b) => a.order - b.order)) {
 				if (!record.dirty && !rememberFiles()) continue;
-				const tab = open(
-					{
-						name: record.name,
-						uri: record.uri,
-						readOnly: record.readOnly,
-						file: createDocumentFile([record.source], record.name),
-					},
-					record,
-					false,
-				);
+				let tab;
+				if (record.source)
+					tab = open(
+						{
+							name: record.name,
+							uri: record.uri,
+							readOnly: record.readOnly,
+							file: createDocumentFile([record.source], record.name),
+						},
+						record,
+						false,
+					);
+				else {
+					// The stored bytes are gone (older iOS builds): reopen the original
+					// file as a clean record, keeping its tab id, order and pin.
+					if (record.dirty)
+						void globalDialogs.dialogs.error(
+							`Unsaved edits to ${record.name} could not be recovered.`,
+						);
+					const clean: RecoveryRecord | undefined =
+						record.uri && rememberFiles()
+							? { ...record, dirty: false, baseline: undefined, payload: undefined }
+							: undefined;
+					await (clean ? recovery.put(clean) : recovery.remove(record.id)).catch(
+						recoveryError,
+					);
+					if (record.uri)
+						tab = open(
+							{ name: record.name, uri: record.uri, readOnly: record.readOnly },
+							clean,
+							false,
+						);
+				}
 				if (tab && active === record.id && !interacted) tab.makeActive();
 			}
 		} catch (error) {
@@ -654,7 +677,8 @@ export async function initialize(
 			document.removeEventListener("pause", background);
 			document.removeEventListener("visibilitychange", background);
 			manager.off("switch-file", activeChanged);
-			recovery?.close();
+			// Queued writes (e.g. a closed tab's removal) finish before the lease can pass on.
+			await recovery?.close();
 			removeIcons();
 			document.removeEventListener("keydown", keydown, true);
 			acode.unregisterFileHandler(manifest.id);

@@ -188,3 +188,21 @@ it("preserves each PDF reading position through repeated hide/show and restores 
 	expect(g.surface.hasAttribute("data-live-zoom")).toBe(false);
 	expect(view.getByText("100")).toBeTruthy();
 });
+
+it("turns a leftover zoom offset into scroll, so one-finger panning can reach every edge", () => {
+	const g = geometry();
+	g.container.scrollLeft = 100;
+	g.container.scrollTop = 200;
+	const before = g.page.getBoundingClientRect();
+	g.pages.style.transform = "translate3d(30px, 25px, 0) scale(1)";
+	const shifted = g.page.getBoundingClientRect();
+	expect(
+		constrainPdfViewportOffset(g.container, g.pages, { x: 30, y: 25 }),
+	).toEqual({ x: 0, y: 0 });
+	expect(g.pages.style.transform).toBe("");
+	expect([g.container.scrollLeft, g.container.scrollTop]).toEqual([70, 175]);
+	// The page stays where the gesture left it; only the mechanism changes.
+	expect(g.page.getBoundingClientRect().left).toBe(shifted.left);
+	expect(g.page.getBoundingClientRect().top).toBe(shifted.top);
+	expect(shifted.left).not.toBe(before.left);
+});

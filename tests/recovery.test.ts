@@ -32,7 +32,7 @@ it("recovers binary sources and unsaved content after restart; a stale runtime c
 	await old.setActive("one");
 	const current = await openRecoveryStore();
 	const [saved] = await current.list();
-	expect(await saved.source.text()).toBe("source");
+	expect(await saved.source!.text()).toBe("source");
 	expect((saved.payload?.value as any).text).toBe("unsaved");
 	expect(await (saved.payload?.value as any).image.text()).toBe("image");
 	expect(await current.active()).toBe("one");
@@ -112,4 +112,64 @@ it("serializes overlapping captures, checkpoints edits during writing and report
 	await queue.flush();
 	expect(error).toHaveBeenCalledOnce();
 	queue.dispose();
+});
+
+it("stores bytes rather than Blobs, which iOS cannot read after a restart", async () => {
+	const store = await openRecoveryStore();
+	await store.put(record());
+	const raw = await new Promise<any>((resolve, reject) => {
+		const open = indexedDB.open("app.acode.docs.recovery");
+		open.onerror = () => reject(open.error);
+		open.onsuccess = () => {
+			const get = open.result
+				.transaction("documents")
+				.objectStore("documents")
+				.get("one");
+			get.onsuccess = () => {
+				open.result.close();
+				resolve(get.result);
+			};
+			get.onerror = () => reject(get.error);
+		};
+	});
+	expect(raw.source).not.toBeInstanceOf(Blob);
+	expect(raw.payload.value.image).not.toBeInstanceOf(Blob);
+	const [saved] = await store.list();
+	expect(saved.source).toBeInstanceOf(Blob);
+	expect(await saved.source!.text()).toBe("source");
+	store.close();
+});
+
+it("commits a removal issued during a put after that put", async () => {
+	const store = await openRecoveryStore();
+	const put = store.put(record());
+	const remove = store.remove("one");
+	await Promise.all([put, remove]);
+	expect(await store.list()).toEqual([]);
+	await store.close();
+});
+
+it("stores a Blob referenced twice once and keeps array holes and Maps", async () => {
+	const store = await openRecoveryStore();
+	const file = new File(["shared"], "shared.pdf");
+	await store.put({
+		...record(),
+		source: file,
+		payload: {
+			version: 1,
+			kind: "pdf",
+			value: { file, list: [1, , 3], map: new Map([["a", 1]]) },
+		},
+	});
+	const [saved] = await store.list();
+	const value = saved.payload!.value as {
+		file: File;
+		list: unknown[];
+		map: Map<string, number>;
+	};
+	expect(value.file.name).toBe("shared.pdf");
+	expect(await value.file.text()).toBe("shared");
+	expect(value.list).toEqual([1, undefined, 3]);
+	expect(value.map.get("a")).toBe(1);
+	await store.close();
 });
