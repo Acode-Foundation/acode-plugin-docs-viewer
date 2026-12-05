@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self'; worker-src 'self'"
+		/>
+		<style>
+			html,
+			body,
+			#editor_sdk {
+				width: 100%;
+				height: 100%;
+				margin: 0;
+				overflow: hidden;
+			}
+			.block_elem {
+				position: absolute;
+				padding: 0;
+				margin: 0;
+			}
+			#thumbnails-list {
+				position: absolute;
+				left: -200px;
+				width: 100px;
+				height: 100px;
+				visibility: hidden;
+			}
+			#status {
+				position: absolute;
+				z-index: 200;
+				background: white;
+				bottom: 0;
+				font: 12px sans-serif;
+			}
+		</style>
+		<script src="../../../../sdkjs/common/AllFonts.js"></script>
+		<script>
+			// IDs are relative to the SDK font loader's ../../../../fonts/ base.
+			window.__fonts_files = window.__fonts_files.map((path) =>
+				path.replace(/^\/fonts\//, "fonts/"),
+			);
+		</script>
+		<script src="../../../vendor/jquery/jquery.min.js"></script>
+		<script src="../../../vendor/xregexp/xregexp-all-min.js"></script>
+		<script src="../../../../sdkjs/word/sdk-all-min.js"></script>
+	</head>
+	<body>
+		<div id="editor_sdk"></div>
+		<div id="thumbnails-list"></div>
+		<div id="status">ONLYOFFICE · development feasibility probe</div>
+		<script src="gate.js"></script>
+	</body>
+</html>

@@ -1,0 +1,16 @@
+img,
+svg,
+[data-image-metadata],
+[data-slide-object],
+[data-pdf-annotation],
+.pdf-annotations__controller,
+.document-thumbnails__item {
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+[data-slide-object] [contenteditable="true"] {
+	user-select: text;
+	-webkit-user-select: text;
+	-webkit-touch-callout: default;
+}

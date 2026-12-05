@@ -1,0 +1,130 @@
+:root {
+	--primary: #282c34;
+	--secondary: #20232a;
+	--card-border: #46505e;
+	--accent: #8eafff;
+	--primary-text: #e8ecf4;
+	--secondary-text: #a9b2c4;
+}
+html,
+body,
+#editor {
+	height: 100%;
+	width: 100%;
+	margin: 0;
+	overflow: hidden;
+	font:
+		14px/1.45 system-ui,
+		sans-serif;
+	background: var(--primary);
+	color: var(--primary-text);
+}
+#editor {
+	display: flex;
+}
+* {
+	box-sizing: border-box;
+}
+button {
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--card-border);
+	cursor: pointer;
+}
+button:focus-visible,
+summary:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+.slide-object-hit {
+	position: absolute;
+	z-index: 1;
+}
+.slide-text-input {
+	transform-origin: top left;
+	color: #222;
+	overflow: hidden;
+	position: absolute;
+	inset: 0;
+	font-family: Arial, sans-serif;
+	font-size: 24px;
+	line-height: normal;
+}
+.slide-text-input .ProseMirror {
+	min-height: 100%;
+	outline: none;
+	margin: 0;
+	padding: 0;
+}
+.slide-text-input p {
+	margin: 0;
+}
+.slide-object-outline {
+	position: absolute;
+	z-index: 3;
+	border: 1.5px solid var(--accent);
+	pointer-events: none;
+}
+.slide-handle {
+	position: absolute;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	display: grid;
+	place-items: center;
+	pointer-events: auto;
+	touch-action: none;
+	transform: translate(-50%, -50%);
+}
+.slide-handle > span {
+	position: relative;
+	display: block;
+}
+.slide-handle .resize-handler {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background: white;
+	border: 1.5px solid #4472c4;
+}
+.slide-handle.left-top {
+	left: 0;
+	top: 0;
+}
+.slide-handle.right-top {
+	left: 100%;
+	top: 0;
+}
+.slide-handle.left-bottom {
+	left: 0;
+	top: 100%;
+}
+.slide-handle.right-bottom {
+	left: 100%;
+	top: 100%;
+}
+.slide-handle.rotate {
+	left: 50%;
+	top: -28px;
+}
+.slide-handle.rotate .resize-handler {
+	border-radius: 50%;
+}
+.slide-notes-content .ProseMirror {
+	outline: none;
+	min-height: 60px;
+}
+.slide-notes-content p {
+	margin: 0;
+}
+.slide-thumbnails button {
+	min-height: 44px;
+}
+
+.slide-text-input .ProseMirror {
+	font-size: inherit;
+	line-height: inherit;
+}

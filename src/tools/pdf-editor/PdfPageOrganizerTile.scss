@@ -1,0 +1,90 @@
+.pdf-page-organizer-tile {
+	position: relative;
+	min-width: 0;
+	padding: 6px;
+	border: 1px solid var(--card-border);
+	border-radius: 16px;
+	background: var(--card-bg);
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		opacity 140ms ease,
+		transform 140ms ease;
+}
+
+.pdf-page-organizer-tile--selected {
+	border-color: var(--accent);
+	box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.pdf-page-organizer-tile--target {
+	box-shadow:
+		inset 0 0 0 2px var(--accent),
+		0 8px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.pdf-page-organizer-tile--dragging {
+	z-index: 4;
+	opacity: 0.98;
+	border-color: var(--accent);
+	box-shadow: 0 16px 44px rgba(0, 0, 0, 0.24);
+}
+
+.pdf-page-organizer-tile__select {
+	display: flex;
+	width: 100%;
+	min-width: 0;
+	flex-direction: column;
+	align-items: center;
+	gap: 7px;
+	padding: 4px 4px 7px;
+	color: var(--primary-text);
+	font: inherit;
+	border: 0;
+	border-radius: 12px;
+	background: transparent;
+	cursor: grab;
+	touch-action: manipulation;
+
+	&:active:not(:disabled) {
+		background: color-mix(in srgb, var(--accent) 8%, transparent);
+	}
+	&:focus-visible {
+		outline: 2px solid color-mix(in srgb, var(--accent) 78%, transparent);
+		outline-offset: 2px;
+	}
+}
+
+.pdf-page-organizer-tile--dragging .pdf-page-organizer-tile__select {
+	cursor: grabbing;
+}
+
+.pdf-page-organizer-tile__label {
+	font-size: 0.66rem;
+	font-weight: 750;
+}
+
+.pdf-page-organizer-tile__check {
+	position: absolute;
+	z-index: 2;
+	top: 8px;
+	display: grid;
+	place-items: center;
+	left: 8px;
+	width: 24px;
+	height: 24px;
+	color: white;
+	border: 1px solid var(--accent);
+	border-radius: 8px;
+	background: var(--accent);
+}
+
+.pdf-page-organizer-tile__current {
+	position: absolute;
+	right: 14px;
+	bottom: 14px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent);
+}

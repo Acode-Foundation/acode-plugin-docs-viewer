@@ -1,0 +1,69 @@
+.document-player {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	color: white;
+	background: #080b10;
+	outline: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+.document-player__stage {
+	display: grid;
+	flex: 1;
+	min-height: 0;
+	place-items: center;
+	touch-action: none;
+}
+.document-player__controls {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: grid;
+	gap: 8px;
+	padding: 30px max(14px, var(--sar, 0px)) max(12px, var(--sab, 0px))
+		max(14px, var(--sal, 0px));
+	background: linear-gradient(transparent, #000c);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 160ms ease;
+}
+.document-player__controls[data-visible] {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+.document-player__seek {
+	width: 100%;
+	height: 24px;
+	margin: 0;
+	accent-color: #a8b6ff;
+	cursor: pointer;
+}
+.document-player__buttons {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.document-player__position {
+	flex: 1;
+	padding-inline: 8px;
+	font: 600 13px system-ui;
+	font-variant-numeric: tabular-nums;
+}
+.document-player .tool-icon-button {
+	color: white;
+	border-color: transparent;
+	background: #ffffff1a;
+}
+@media (prefers-reduced-motion: reduce) {
+	.document-player__controls {
+		transition: none;
+	}
+}

@@ -1,0 +1,100 @@
+.pdf-viewer {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-height: 0;
+	background: color-mix(in srgb, var(--primary-text) 7%, var(--primary));
+}
+.pdf-viewer__rail {
+	width: 154px;
+	min-width: 154px;
+	border-right: 1px solid var(--card-border);
+	background: var(--card-bg);
+}
+.pdf-viewer__scroll {
+	flex: 1;
+	min-width: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	touch-action: pan-x pan-y;
+	-webkit-overflow-scrolling: touch;
+}
+.pdf-viewer__surface {
+	position: relative;
+	width: max-content;
+	min-width: 100%;
+}
+.pdf-viewer__pages {
+	display: flex;
+	width: max-content;
+	min-width: 100%;
+	flex-direction: column;
+	align-items: center;
+	gap: 22px;
+	padding: 24px;
+	transform-origin: top left;
+}
+
+.pdf-viewer__surface[data-live-zoom] {
+	.pdf-viewer__pages {
+		position: absolute;
+		top: 0;
+		left: 0;
+		will-change: transform;
+	}
+
+	.pdf-annotations__controller--selected {
+		outline: none;
+	}
+	.pdf-annotations__resize-handle {
+		visibility: hidden;
+	}
+	.pdf-annotations__selected {
+		filter: none;
+	}
+}
+
+.pdf-viewer__zoom-feedback {
+	position: absolute;
+	z-index: 6;
+	top: 14px;
+	left: 50%;
+	pointer-events: none;
+	padding: 6px 10px;
+	color: color-mix(in srgb, var(--primary-text) 78%, transparent);
+	font-size: 0.68rem;
+	font-weight: 750;
+	font-variant-numeric: tabular-nums;
+	border: 1px solid color-mix(in srgb, var(--card-border) 74%, transparent);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--card-bg) 72%, transparent);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	transform: translateX(-50%);
+
+	&[hidden] {
+		display: none;
+	}
+
+	&[data-ending] {
+		animation: pdf-zoom-feedback-exit 160ms 650ms ease-in both;
+	}
+}
+
+@media (max-width: 760px) {
+	.pdf-viewer__rail {
+		display: none;
+	}
+	.pdf-viewer__pages {
+		gap: 14px;
+		padding: 12px;
+	}
+}
+
+@keyframes pdf-zoom-feedback-exit {
+	to {
+		opacity: 0;
+		transform: translateX(-50%) translateY(-3px);
+	}
+}

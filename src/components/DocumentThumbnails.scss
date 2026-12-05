@@ -1,0 +1,122 @@
+.document-thumbnails {
+	display: flex;
+	flex: none;
+	align-items: stretch;
+	gap: 10px;
+	padding: 10px;
+	overflow: auto;
+	background: var(--primary);
+	overscroll-behavior: contain;
+	touch-action: pan-x;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+.document-thumbnails[data-vertical] {
+	flex-direction: column;
+	touch-action: pan-y;
+}
+.document-thumbnails[data-vertical] {
+	flex: 1;
+	min-height: 0;
+}
+.document-thumbnails[data-vertical] .document-thumbnails__item {
+	width: auto;
+}
+.document-thumbnails__item {
+	position: relative;
+	width: 146px;
+	flex: none;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: var(--secondary);
+}
+.document-thumbnails__item[data-selected] {
+	border-color: var(--accent);
+}
+.document-thumbnails__item[data-dragging] {
+	opacity: 0.55;
+	z-index: 2;
+}
+.document-thumbnails__select {
+	display: grid;
+	width: 100%;
+	gap: 6px;
+	justify-items: center;
+	padding: 6px;
+	border: 0;
+	border-radius: 8px;
+	color: var(--primary-text);
+	background: transparent;
+	font: 600 11px/1.3 system-ui;
+	cursor: pointer;
+}
+.document-thumbnails__select:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+.document-thumbnails__preview {
+	position: relative;
+	display: grid;
+	min-height: 60px;
+	width: 100%;
+	place-items: center;
+	overflow: hidden;
+	pointer-events: none;
+}
+.document-thumbnails[data-actions] .document-thumbnails__select {
+	padding-top: 38px;
+	gap: 0;
+}
+.document-thumbnails[data-actions] .document-thumbnails__select > span {
+	position: absolute;
+	top: 4px;
+	left: 8px;
+	display: block;
+	height: 32px;
+	max-width: calc(100% - 84px);
+	overflow: hidden;
+	color: var(--secondary-text);
+	font-size: 11px;
+	line-height: 32px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.document-thumbnails__actions {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	display: flex;
+	gap: 2px;
+}
+.document-thumbnails__actions .tool-icon-button {
+	width: 32px;
+	min-width: 32px;
+	height: 32px;
+	min-height: 32px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+}
+.document-thumbnails__actions .tool-icon-button:disabled {
+	color: var(--secondary-text);
+	opacity: 0.3;
+	background: transparent;
+}
+.document-thumbnails__add {
+	display: grid;
+	width: 110px;
+	min-height: 92px;
+	flex: none;
+	place-content: center;
+	gap: 4px;
+	border: 1px dashed var(--card-border);
+	border-radius: 10px;
+	color: var(--secondary-text);
+	background: transparent;
+	font: 600 12px system-ui;
+	cursor: pointer;
+}
+.document-thumbnails__add > span {
+	font-size: 26px;
+}

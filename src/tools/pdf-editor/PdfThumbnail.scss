@@ -1,0 +1,15 @@
+.pdf-thumbnail {
+	display: grid;
+	width: min(calc(var(--pdf-thumbnail-width) + 10px), 100%);
+	min-height: calc(var(--pdf-thumbnail-width) * 1.2);
+	place-items: center;
+	padding: 5px;
+	background: color-mix(in srgb, var(--primary-text) 6%, var(--primary));
+}
+
+.pdf-thumbnail canvas {
+	max-width: 100%;
+	max-height: calc(var(--pdf-thumbnail-width) * 1.42);
+	background: white;
+	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}

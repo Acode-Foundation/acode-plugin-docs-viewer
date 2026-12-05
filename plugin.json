@@ -1,0 +1,23 @@
+{
+	"$schema": "https://acode.app/schema/plugin/v0.1.0.json",
+	"id": "app.acode.docs",
+	"name": "Docs Workspace",
+	"version": "0.1.0",
+	"main": "dist/main.js",
+	"icon": "icon.png",
+	"readme": "readme.md",
+	"changelogs": "changelogs.md",
+	"minVersionCode": 1023,
+	"price": 0,
+	"license": "UNLICENSED",
+	"author": { "name": "Acode Foundation" },
+	"keywords": [
+		"pdf",
+		"word",
+		"excel",
+		"powerpoint",
+		"documents",
+		"annotations"
+	],
+	"description": "Read and edit documents offline in Acode editor tabs."
+}

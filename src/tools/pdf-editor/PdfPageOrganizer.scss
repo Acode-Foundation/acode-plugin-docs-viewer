@@ -1,0 +1,53 @@
+.pdf-page-organizer__grid {
+	display: grid;
+	width: 100%;
+	min-height: min-content;
+	grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+	align-content: start;
+	gap: 12px;
+	padding: 14px max(14px, var(--sar)) 20px max(14px, var(--sal));
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.pdf-page-organizer__footer {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	min-width: 0;
+}
+
+.pdf-page-organizer__selection-status {
+	min-width: max-content;
+	color: var(--secondary-text);
+	font-size: 0.68rem;
+	font-weight: 750;
+	white-space: nowrap;
+}
+
+.pdf-page-organizer__actions {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+@media (max-width: 520px) {
+	.pdf-page-organizer__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 9px;
+		padding: 10px max(10px, var(--sar)) 16px max(10px, var(--sal));
+	}
+	.pdf-page-organizer__actions {
+		justify-content: flex-start;
+	}
+}

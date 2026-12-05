@@ -1,0 +1,35 @@
+{
+	"production": false,
+	"assets": [
+		{
+			"id": "sdk-9.3.0",
+			"repo": "onlyoffice-editor",
+			"tag": "v9.3.0.140+2",
+			"archive": "editor-9.3.0.zip",
+			"sha512": "fedf1af4c3b061f6afadbc231cee7f06d15dd1a5e82db3c5f1e9739b7ddf5b5b38825f3ec3da5e92d7ed6ad1d944c11b9f83875cc5fb67bde4f9c9b1434579d8",
+			"commit": "ca1ddd43c1e2e149607d1c583773c20d85911bec",
+			"source": "https://github.com/cryptpad/onlyoffice-editor/tree/ca1ddd43c1e2e149607d1c583773c20d85911bec",
+			"url": "https://github.com/cryptpad/onlyoffice-editor/releases/download/v9.3.0.140%2B2/onlyoffice-editor.zip"
+		},
+		{
+			"id": "sdk-9.3.2",
+			"repo": "onlyoffice-editor",
+			"tag": "v9.3.2+2",
+			"archive": "editor.zip",
+			"sha512": "7a8b4d32b000454ac304088ba042cb6fc2007e90282b7b51bf85365e4405a33b64f7f29f5aa88628fb4b94fa1e68077c56897116b2098c8b56ec34dcdcc356df",
+			"commit": "ceda05a920627975c54b01528dff45140eb4d602",
+			"source": "https://github.com/cryptpad/onlyoffice-editor/tree/ceda05a920627975c54b01528dff45140eb4d602",
+			"url": "https://github.com/cryptpad/onlyoffice-editor/releases/download/v9.3.2%2B2/onlyoffice-editor.zip"
+		},
+		{
+			"id": "x2t",
+			"repo": "onlyoffice-x2t-wasm",
+			"tag": "v9.3.0+0",
+			"archive": "x2t.zip",
+			"sha512": "e82fbf21fcdcff2cbaca5b9a49c3a3d6bc5f5f02ba9b704a7384ceb91e17e979bf7659aaf59f677edf319fde91dd847b419e018f58f38eb1df6ab433a6cd207c",
+			"commit": "96886ff143e05471144c4426fb304b4d794370d2",
+			"source": "https://github.com/cryptpad/onlyoffice-x2t-wasm/tree/96886ff143e05471144c4426fb304b4d794370d2",
+			"url": "https://github.com/cryptpad/onlyoffice-x2t-wasm/releases/download/v9.3.0%2B0/x2t.zip"
+		}
+	]
+}

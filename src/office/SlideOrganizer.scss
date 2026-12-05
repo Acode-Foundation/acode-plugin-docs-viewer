@@ -1,0 +1,74 @@
+.slide-organizer-root {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+}
+.slide-organizer {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	background: var(--primary);
+	color: var(--primary-text);
+}
+.slide-organizer > p {
+	margin: 12px 16px;
+	font-size: 13px;
+	color: var(--secondary-text);
+}
+.slide-organizer-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	align-content: start;
+	gap: 12px;
+	padding: 4px 16px 16px;
+	overflow: auto;
+	flex: 1;
+}
+.slide-organizer-tile {
+	align-self: start;
+	border: 2px solid var(--card-border);
+	border-radius: 9px;
+	overflow: hidden;
+	background: var(--secondary);
+}
+.slide-organizer-tile[data-selected] {
+	border-color: var(--accent);
+}
+.slide-organizer-tile[data-dragging] {
+	opacity: 0.6;
+}
+.slide-organizer-select {
+	width: 100%;
+	padding: 12px 0 4px;
+	border: 0;
+}
+.slide-organizer-tile > div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-left: 12px;
+}
+.slide-organizer-drag {
+	border: 0;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	touch-action: none;
+}
+.slide-organizer-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 8px;
+	border-top: 1px solid var(--card-border);
+	background: var(--secondary);
+}
+.slide-organizer-actions > span {
+	flex: 1;
+}
+.slide-organizer-actions > button {
+	min-height: 44px;
+}

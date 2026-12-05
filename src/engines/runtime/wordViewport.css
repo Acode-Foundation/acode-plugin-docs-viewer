@@ -1,0 +1,136 @@
+.superdoc__layers,
+.superdoc__document,
+.superdoc__sub-document {
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+}
+.super-editor-container.contained {
+	width: 100%;
+	min-width: 0 !important;
+	max-width: 100%;
+	touch-action: pan-x pan-y;
+	overscroll-behavior: contain;
+}
+.super-editor-container.contained > .super-editor {
+	flex-shrink: 0;
+}
+.presentation-editor__viewport {
+	/* Contain the engine's negative zoom margin so unscaled height cannot leak
+	   into the scroll area. Auto margins center small pages and become zero
+	   for larger pages, keeping both edges reachable by native scrolling. */
+	display: flow-root;
+	margin-inline: auto;
+}
+.docs-selection-handle {
+	position: fixed;
+	z-index: 30;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	touch-action: none;
+	user-select: none;
+}
+.docs-selection-handle::after {
+	content: "";
+	position: absolute;
+	left: 14px;
+	top: 5px;
+	width: 16px;
+	height: 16px;
+	border-radius: 0 50% 50%;
+	background: #4285f4;
+	transform: rotate(45deg);
+}
+.docs-selection-handle[hidden] {
+	display: none;
+}
+.super-editor-container[data-docs-objects] .superdoc-image-resize-overlay {
+	display: none;
+}
+.super-editor-container[data-docs-objects] .superdoc-image-selected {
+	outline: none !important;
+	box-shadow: none !important;
+}
+.docs-object-controls {
+	position: fixed;
+	z-index: 25;
+	box-sizing: border-box;
+	border: 2px solid #3976d2;
+	pointer-events: none;
+}
+.docs-object-controls[hidden] {
+	display: none;
+}
+.docs-object-handle {
+	position: absolute;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	pointer-events: auto;
+	touch-action: none;
+	user-select: none;
+	width: 44px;
+	height: 44px;
+}
+.docs-object-handle--move {
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	cursor: move;
+}
+.docs-object-handle:not(.docs-object-handle--move)::after {
+	content: "";
+	position: absolute;
+	width: 12px;
+	height: 12px;
+	top: 15px;
+	left: 15px;
+	background: white;
+	border: 2px solid #3976d2;
+	border-radius: 50%;
+	box-shadow: 0 1px 4px #0003;
+}
+.docs-object-handle--nw {
+	left: -23px;
+	top: -23px;
+	cursor: nwse-resize;
+}
+.docs-object-handle--ne {
+	right: -23px;
+	top: -23px;
+	cursor: nesw-resize;
+}
+.docs-object-handle--sw {
+	left: -23px;
+	bottom: -23px;
+	cursor: nesw-resize;
+}
+.docs-object-handle--se {
+	right: -23px;
+	bottom: -23px;
+	cursor: nwse-resize;
+}
+.docs-object-handle:focus-visible {
+	outline: 2px solid #3976d2;
+	outline-offset: 2px;
+}
+.docs-object-preview {
+	position: absolute !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	pointer-events: none;
+	opacity: 1;
+	overflow: hidden;
+}
+.docs-object-preview img {
+	width: 100%;
+	height: 100%;
+}
+
+/* Object hold: keep native text selection off images and slide objects. */
+img, svg, [data-image-metadata], [data-slide-object], [data-pdf-annotation], .pdf-annotations__controller, .document-thumbnails__item { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+[data-slide-object] [contenteditable="true"] { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }

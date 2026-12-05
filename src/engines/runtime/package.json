@@ -1,0 +1,11 @@
+{
+	"name": "@acode-docs/engines",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"pdfjs-dist": "5.7.284",
+		"prosemirror-history": "1.5.2",
+		"superdoc": "1.47.2"
+	}
+}
