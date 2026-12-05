@@ -5,7 +5,7 @@ import { wordGeometry } from "./wordSurface";
 type WordEditor = NonNullable<SuperDoc["activeEditor"]>;
 const words = new Intl.Segmenter(undefined, { granularity: "word" });
 
-/** Android's native action mode cannot follow the engine's hidden editing DOM.
+/** Native touch selection (Android action mode, iOS callout) cannot follow the engine's hidden editing DOM.
  * Keep the engine authoritative for touch selection; ask Acode to show its menu. */
 export function installWordTouchSelection(
 	viewport: HTMLElement,

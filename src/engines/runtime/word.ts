@@ -197,7 +197,8 @@ export async function openWord(
 					surface?.presentation,
 				);
 			}
-			if (viewport && /Android/i.test(navigator.userAgent)) {
+			// iOS also needs it: SuperDoc otherwise focuses and drag-selects on every scroll.
+			if (viewport && navigator.maxTouchPoints > 0) {
 				touchSelection = installWordTouchSelection(
 					viewport,
 					activeEditor,
