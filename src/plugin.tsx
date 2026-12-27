@@ -600,6 +600,8 @@ export async function initialize(
 	acode.registerFileHandler(manifest.id, {
 		extensions,
 		handleFile: async (info) => {
+			// Restoring selects an earlier tab, which must not cover this file.
+			await restored;
 			open({ ...info, signal: info.options.signal });
 		},
 	});
