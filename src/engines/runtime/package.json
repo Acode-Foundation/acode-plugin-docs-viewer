@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"dependencies": {
-		"pdfjs-dist": "5.7.284",
+		"pdfjs-dist": "6.2.108",
 		"prosemirror-history": "1.5.2",
 		"superdoc": "1.47.2"
 	}
