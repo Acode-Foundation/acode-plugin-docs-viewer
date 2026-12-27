@@ -796,6 +796,34 @@ it("restores dirty document shells and drafts lazily across plugin restart, then
 	store.close();
 });
 
+it.each([
+	["a new document", "file:///shared.pdf", 2],
+	["a document that has a draft", "file:///sample.pdf", 1],
+])("keeps %s in front when it opens while earlier tabs are restored", async (_, uri, count) => {
+	const store = await openRecoveryStore();
+	const source = new Blob([new Uint8Array([1, 2, 3])]);
+	await store.put({
+		id: "draft",
+		name: "sample.pdf",
+		uri: "file:///sample.pdf",
+		order: 0,
+		dirty: true,
+		source,
+		baseline: source,
+		payload: { version: 1, kind: "pdf", value: { annotation: "kept" } },
+	});
+	await store.setActive("draft");
+	store.close();
+	const env = setup();
+	const plugin = await initialize(env.api, "file:///plugins/docs/");
+	await env.open(uri);
+	await act(() => plugin.ready);
+	expect(env.manager.activeFile?.uri).toBe(uri);
+	expect(env.tabs).toHaveLength(count);
+	expect(env.tabs.find((tab) => tab.id === "draft")?.isUnsaved).toBe(true);
+	await act(() => plugin.destroy());
+});
+
 it("retains drafts with Remember files off, leaves code tabs selected, and keeps missing-source recovery intact", async () => {
 	const store = await openRecoveryStore();
 	const source = new Blob([new Uint8Array([1, 2, 3])]);
